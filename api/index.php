@@ -870,6 +870,19 @@ footer {
                     </div>
                 </div>
             </div>
+
+            <div class="atelier-block">
+                <div class="atelier-head">
+                    <span class="atelier-pill">Atelier 3</span>
+                    <span class="atelier-titre">Modélisation et gestion des données avec MongoDB</span>
+                </div>
+                <div class="seances-row">
+                    <div class="seance-card">
+                        <h4>Séance 3</h4>
+                        <a href="RapportAtelier3modul3nosql.pdf" target="_blank">Voir le rapport</a>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- ================= MODULE 3 ================= -->
@@ -1000,6 +1013,19 @@ footer {
                         <h4>Séance 2</h4>
                         <span>Filtrer et trier les documents, appliquer des opérateurs et réaliser des agrégations simples.</span>
                         <a href="RapportAtelier2modul3nosql.pdf" target="_blank">Voir le rapport</a>
+                    </div>
+                </div>
+            </div>
+             <div class="atelier-block">
+                <div class="atelier-head">
+                    <span class="atelier-pill">Atelier 3</span>
+                    <span class="atelier-titre">Prise en main de MongoDB</span>
+                </div>
+                <div class="seances-row">
+                    <div class="seance-card">
+                        <h4>Séance 3</h4>
+                        <span>Manipulation des tableaux (Arrays) avec MongoDB.</span>
+                        <a href="RapportAtelier3modul3nosql.pdf" target="_blank">Voir le rapport</a>
                     </div>
                 </div>
             </div>
