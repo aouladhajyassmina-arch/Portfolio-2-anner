@@ -1042,6 +1042,19 @@ footer {
                     </div>
                 </div>
             </div>
+             <div class="atelier-block">
+                <div class="atelier-head">
+                    <span class="atelier-pill">Atelier 5</span>
+                    <span class="atelier-titre">Prise en main de MongoDB</span>
+                </div>
+                <div class="seances-row">
+                    <div class="seance-card">
+                        <h4>Séance 5</h4>
+                        <span>Index textuel, vues, gestion des utilisateurs et import / export avec MongoDB</span>
+                        <a href="Atelier5_MongoDB_Rapport.pdf" target="_blank">Voir le rapport</a>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- ================= MODULE 4 ================= -->
