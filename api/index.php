@@ -1068,6 +1068,19 @@ footer {
                     </div>
                 </div>
             </div>
+            <div class="atelier-block">
+                <div class="atelier-head">
+                    <span class="atelier-pill">Atelier 7</span>
+                    <span class="atelier-titre">EFM</span>
+                </div>
+                <div class="seances-row">
+                    <div class="seance-card">
+                        <h4>Séance 7</h4>
+                        <span>Application graphique Python avec MongoDB Atlas : back-office des stagiaires du centre de formation</span>
+                        <img src="/images/atelier7efm.jpeg" alt="EFM">EFM
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- ================= MODULE 4 ================= -->
