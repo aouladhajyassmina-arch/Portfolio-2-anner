@@ -1077,7 +1077,7 @@ footer {
                     <div class="seance-card">
                         <h4>Séance 7</h4>
                         <span>Application graphique Python avec MongoDB Atlas : back-office des stagiaires du centre de formation</span>
-                        <img src="/images/atelier7efm.jpeg" alt="EFM">EFM
+                        <a href="efm.pdf" target="_blank">Voir EFM</a>
                     </div>
                 </div>
             </div>
