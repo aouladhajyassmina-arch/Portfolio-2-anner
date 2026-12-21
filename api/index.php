@@ -1087,16 +1087,18 @@ footer {
         <div class="module-block reveal">
             <div class="module-block-head">
                 <span class="module-index">Module 4</span>
-                <h3>Développement Front-End</h3>
+                <h3>Développement front-end avec React</h3>
                 <span class="module-duration">24h</span>
             </div>
-            <div class="module-sub">React.js</div>
-            <p class="module-desc">Construire des interfaces modernes, réactives et modulaires avec React, en connectant les composants aux données de l’application.</p>
+            <p class="module-desc">Développer des interfaces front-end interactives avec React et les connecter à des API REST.</p>
+
+            <div class="module-sub">Partie 1 — Rappel JavaScript</div>
+            <p class="module-desc">Revoir les fondamentaux de JavaScript nécessaires pour développer des interfaces front-end interactives.</p>
 
             <div class="atelier-block">
                 <div class="atelier-head">
                     <span class="atelier-pill">Atelier 1</span>
-                    <span class="atelier-titre">Exercices de révision</span>
+                    <span class="atelier-titre">Exercices de révision JavaScript</span>
                 </div>
                 <div class="seances-row">
                     <div class="seance-card">
@@ -1108,31 +1110,43 @@ footer {
             <div class="atelier-block">
                 <div class="atelier-head">
                     <span class="atelier-pill">Atelier 2</span>
-                    <span class="atelier-titre"> Jeu pierre, papier, ciseaux</span>
+                    <span class="atelier-titre">Jeu pierre, papier, ciseaux</span>
                 </div>
                 <div class="seances-row">
                     <div class="seance-card">
                         <h4>Séance 2</h4>
-                        <a href="pierre-feuille-ciseaux.html" target="_blank">Voir</a>
+                        <a href="pierre-feuille-ciseaux.html" target="_blank">Voir le jeu</a>
                     </div>
                 </div>
             </div>
             <div class="atelier-block">
                 <div class="atelier-head">
                     <span class="atelier-pill">Atelier 3</span>
-                    <span class="atelier-titre"> Al-Qur'ān Al-Karīm : JavaScript, API et application Web</span>
+                    <span class="atelier-titre">Al-Qur'ān Al-Karīm : JavaScript, API et application Web</span>
                 </div>
                 <div class="seances-row">
                     <div class="seance-card">
-                        <h4>Séance atelier 3</h4>
-                        <a href="quran.html">Voir exercice 1</a>
+                        <h4>Application Web</h4>
+                        <a href="quran.html" target="_blank">Voir l’application</a>
                     </div>
                 </div>
             </div>
-            
+
+            <div class="module-sub">Partie 2 — React JS</div>
+            <p class="module-desc">Construire des interfaces réutilisables avec des composants, des props, un état et des hooks, puis les connecter à des API REST.</p>
+            <div class="atelier-block">
+                <div class="atelier-head">
+                    <span class="atelier-pill">Atelier 1</span>
+                    <span class="atelier-titre">Présentation de React</span>
+                </div>
+                <div class="seances-row">
+                    <div class="seance-card">
+                        <h4>Séance 1</h4>
+                        <p>Découvrir React et ses concepts clés : SPA, composants et Virtual DOM.</p>
+                    </div>
+                </div>
             </div>
         </div>
-
         <!-- ================= MODULE 5 ================= -->
         <div class="module-block reveal">
             <div class="module-block-head">
