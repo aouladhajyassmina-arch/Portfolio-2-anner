@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pierre – Feuille – Ciseaux</title>
+<meta name="claude:search" content="Jeu Pierre – Feuille – Ciseaux (rock paper scissors) contre l’ordinateur. On clique sur un choix, la page affiche le résultat, les scores et le nombre de parties.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#fff;--fg:#111;--btn:#f0f0f0;--line:#ccc;--score:#087a2e;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16181c;--fg:#eee;--btn:#262a31;--line:#444;--score:#4ade80}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16181c;--fg:#eee;--btn:#262a31;--line:#444;--score:#4ade80}
+body{font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:30px 16px;text-align:center;background:var(--bg);color:var(--fg)}
+.scores,.choices{display:flex;gap:10px}
+.scores>div{flex:1}
+.scores p{font-size:28px;color:var(--score);margin:0}
+button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--btn);color:var(--fg)}
+.choice{flex:1;padding:15px 4px;font-size:18px}
+#reset{padding:8px 16px}
+#result{font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>Pierre – Feuille – Ciseaux</h1>
+<div class="scores">
+  <div><h3>Joueur</h3><p id="playerScore">0</p></div>
+  <div><h3>Ordinateur</h3><p id="computerScore">0</p></div>
+</div>
+<h3>Faites votre choix :</h3>
+<div class="choices">
+  <button class="choice" data-choice="pierre">✊<br>Pierre</button>
+  <button class="choice" data-choice="feuille">✋<br>Feuille</button>
+  <button class="choice" data-choice="ciseaux">✌️<br>Ciseaux</button>
+</div>
+<p>Votre choix : <span id="playerChoice">-</span></p>
+<p>Choix de l’ordinateur : <span id="computerChoice">-</span></p>
+<p id="result">En attente de votre choix...</p>
+<p>Parties jouées : <span id="rounds">0</span></p>
+<button id="reset">Réinitialiser</button>
+<script type="module">
+class Player {
+  constructor(name) { this.name = name; this.score = 0; this.choice = ""; }
+  play(choice) { this.choice = choice; }
+  incrementScore() { this.score++; }
+}
+class Computer {
+  constructor() { this.score = 0; this.choice = ""; }
+  play() {
+    const choices = ["pierre", "feuille", "ciseaux"];
+    this.choice = choices[Math.floor(Math.random() * choices.length)];
+  }
+}
+class Game {
+  constructor() { this.player = new Player("Karim"); this.computer = new Computer(); this.rounds = 0; }
+  determineWinner(p, c) {
+    if (p === c) return "draw";
+    if ((p === "pierre" && c === "ciseaux") || (p === "ciseaux" && c === "feuille") || (p === "feuille" && c === "pierre")) return "player";
+    return "computer";
+  }
+  updateScore(winner) {
+    if (winner === "player") this.player.incrementScore();
+    if (winner === "computer") this.computer.score++;
+  }
+  playRound(choice) {
+    this.player.play(choice);
+    this.computer.play();
+    const winner = this.determineWinner(this.player.choice, this.computer.choice);
+    this.updateScore(winner);
+    this.rounds++;
+    return winner;
+  }
+  resetGame() {
+    this.player.score = this.computer.score = this.rounds = 0;
+    this.player.choice = this.computer.choice = "";
+  }
+}
+const game = new Game();
+const messages = { player: "Vous avez gagné !", computer: "L’ordinateur a gagné !", draw: "Égalité !" };
+const set = (id, value) => { document.getElementById(id).textContent = value; };
+function render(message) {
+  set("playerScore", game.player.score);
+  set("computerScore", game.computer.score);
+  set("playerChoice", game.player.choice || "-");
+  set("computerChoice", game.computer.choice || "-");
+  set("rounds", game.rounds);
+  set("result", message);
+}
+document.querySelectorAll(".choice").forEach((button) => {
+  button.addEventListener("click", () => render(messages[game.playRound(button.dataset.choice)]));
+});
+document.getElementById("reset").addEventListener("click", () => {
+  game.resetGame();
+  render("En attente de votre choix...");
+});
+</script>
+</body>
+</html>

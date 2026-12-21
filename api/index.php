@@ -1113,7 +1113,7 @@ footer {
                 <div class="seances-row">
                     <div class="seance-card">
                         <h4>Séance 2</h4>
-                        <a href="http://localhost:8000/" target="_blank">Voir</a>
+                        <a href="pierre-feuille-ciseaux.html" target="_blank">Voir</a>
                     </div>
                 </div>
             </div>
