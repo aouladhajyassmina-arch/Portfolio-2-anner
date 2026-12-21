@@ -1142,7 +1142,7 @@ footer {
                 <div class="seances-row">
                     <div class="seance-card">
                         <h4>Séance 1</h4>
-                        <p>Découvrir React et ses concepts clés : SPA, composants et Virtual DOM.</p>
+                        <a href="Rapport_Atelier1_React_FruityApp.pdf" target="_blank">Voir le jeu</a>
                     </div>
                 </div>
             </div>
