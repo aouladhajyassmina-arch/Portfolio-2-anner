@@ -1101,7 +1101,7 @@ footer {
                 <div class="seances-row">
                     <div class="seance-card">
                         <h4>Séance 1</h4>
-                        <a href="RapportAtelier1modul4.pdf" target="_blank">Voir le rapport</a>
+                        <a href="RapportAtelier1JavaScript.pdf" target="_blank">Voir le rapport</a>
                     </div>
                 </div>
             </div>
@@ -1113,7 +1113,7 @@ footer {
                 <div class="seances-row">
                     <div class="seance-card">
                         <h4>Séance 2</h4>
-                        <a href="RapportAtelier2modul4.pdf" target="_blank">Voir le rapport</a>
+                        <a href="http://localhost:8000/" target="_blank">Voir</a>
                     </div>
                 </div>
             </div>
@@ -1125,7 +1125,7 @@ footer {
                 <div class="seances-row">
                     <div class="seance-card">
                         <h4>Séance atelier 3</h4>
-                        <a href="#">Voir exercice 1</a>
+                        <a href="quran.html">Voir exercice 1</a>
                     </div>
                 </div>
             </div>
