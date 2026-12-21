@@ -1142,7 +1142,7 @@ footer {
                 <div class="seances-row">
                     <div class="seance-card">
                         <h4>Séance 1</h4>
-                        <a href="Rapport_Atelier1_React_FruityApp.pdf" target="_blank">Voir le jeu</a>
+                        <a href="Rapport_Atelier1_React_FruityApp.pdf" target="_blank">Voir le rapport</a>
                     </div>
                 </div>
             </div>
