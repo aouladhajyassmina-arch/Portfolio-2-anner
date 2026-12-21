@@ -1096,7 +1096,7 @@ footer {
             <div class="atelier-block">
                 <div class="atelier-head">
                     <span class="atelier-pill">Atelier 1</span>
-                    <span class="atelier-titre">Composants, props et state</span>
+                    <span class="atelier-titre">Exercices de révision</span>
                 </div>
                 <div class="seances-row">
                     <div class="seance-card">
@@ -1108,7 +1108,7 @@ footer {
             <div class="atelier-block">
                 <div class="atelier-head">
                     <span class="atelier-pill">Atelier 2</span>
-                    <span class="atelier-titre">Hooks (useState, useEffect)</span>
+                    <span class="atelier-titre"> Jeu pierre, papier, ciseaux</span>
                 </div>
                 <div class="seances-row">
                     <div class="seance-card">
@@ -1120,7 +1120,7 @@ footer {
             <div class="atelier-block">
                 <div class="atelier-head">
                     <span class="atelier-pill">Atelier 3</span>
-                    <span class="atelier-titre">Routing avec React Router</span>
+                    <span class="atelier-titre"> Al-Qur'ān Al-Karīm : JavaScript, API et application Web</span>
                 </div>
                 <div class="seances-row">
                     <div class="seance-card">
@@ -1129,17 +1129,7 @@ footer {
                     </div>
                 </div>
             </div>
-            <div class="atelier-block">
-                <div class="atelier-head">
-                    <span class="atelier-pill">Atelier 4</span>
-                    <span class="atelier-titre">Consommation d’API REST</span>
-                </div>
-                <div class="seances-row">
-                    <div class="seance-card">
-                        <h4>Séance atelier 4</h4>
-                        <a href="#">Voir exercice 1</a>
-                    </div>
-                </div>
+            
             </div>
         </div>
 
