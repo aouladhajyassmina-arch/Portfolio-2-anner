@@ -581,9 +581,35 @@ footer {
 
 
 </style>
+<style>
+body.projects-page { padding-top: 124px; }
+.page-hero { position: relative; max-width: 1200px; margin: 20px auto 56px; padding: 56px clamp(24px, 6vw, 76px); border: 1px solid var(--border-color); border-radius: 32px; overflow: hidden; background: linear-gradient(125deg, rgba(255,255,255,.75), rgba(255,255,255,.3)); box-shadow: 0 24px 80px rgba(43,42,85,.1); }
+.page-hero::before { content: ''; position: absolute; width: 300px; height: 300px; right: -80px; top: -150px; border-radius: 50%; background: var(--crimson); opacity: .35; filter: blur(4px); animation: orbitGlow 8s ease-in-out infinite alternate; }
+.page-eyebrow { position: relative; color: var(--crimson-light); font-size: .76rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; margin-bottom: 14px; }
+.page-hero h1 { position: relative; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.05; letter-spacing: -.055em; max-width: 760px; }
+.page-hero p { position: relative; max-width: 680px; margin-top: 18px; color: var(--text-muted); line-height: 1.7; font-size: 1.03rem; }
+.page-meta { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.page-meta span { padding: 9px 14px; border: 1px solid var(--border-color); border-radius: 999px; background: rgba(255,255,255,.55); font-size: .82rem; }
+.projects-page .section-title { display: none; }
+.projects-page .projects-grid { gap: 24px; }
+.projects-page .project-card { border-radius: 24px; overflow: hidden; background: rgba(255,255,255,.64); box-shadow: 0 14px 40px rgba(43,42,85,.09); transition: transform .35s ease, box-shadow .35s ease; }
+.projects-page .project-card:hover { transform: translateY(-8px); box-shadow: 0 26px 56px rgba(43,42,85,.17); }
+.projects-page .project-img { height: 240px; }
+.projects-page .project-img img { transition: transform .7s cubic-bezier(.2,.75,.25,1); }
+.projects-page .project-card:hover .project-img img { transform: scale(1.08); }
+.projects-page .project-btn { border-radius: 999px; transition: transform .2s ease, background .2s ease; }
+.projects-page .project-btn:hover { transform: translateY(-2px); }
+.motion-ready .reveal { opacity: 0; transform: translateY(24px); }
+.motion-ready .reveal.active { animation: riseIn .65s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes riseIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes orbitGlow { to { transform: translate(-36px, 36px) scale(1.12); } }
+@media(max-width:700px) { body.projects-page { padding-top: 100px; } .page-hero { margin: 12px 16px 36px; padding: 38px 24px; border-radius: 24px; } .projects-page .project-img { height: 205px; } }
+@media(prefers-reduced-motion:reduce) { .motion-ready .reveal.active { animation: none; opacity: 1; transform: none; } .page-hero::before { animation: none; } }
+</style>
 </head>
-<body>
+<body class="projects-page">
 <header><div class="nav-container"><a class="nav-logo" href="/">Yasmina Aouladhaj</a><nav class="nav-links"><a href="/">Accueil</a><a href="/modules.php">Modules</a><a href="/projets.php">Projets</a></nav></div></header><!-- Projects Section -->
+<main><section class="page-hero"><div class="page-eyebrow">Réalisations · Design & développement</div><h1>Des idées transformées en projets</h1><p>Une sélection de réalisations web qui montre mon évolution, ma créativité et ma pratique du développement Full Stack.</p><div class="page-meta"><span>Applications web</span><span>UI & expérience</span><span>Projets concrets</span></div></section>
 <section id="projects" class="container">
     <div class="section-title reveal">
         <h2>Projets Réalisés</h2>
@@ -679,8 +705,11 @@ footer {
 
 
 <script>
-document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+document.documentElement.classList.add('motion-ready');
+const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); revealObserver.unobserve(entry.target); } }), { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 </script>
+</main>
 </body>
 </html>
 
