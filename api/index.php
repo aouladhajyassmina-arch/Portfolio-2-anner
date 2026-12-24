@@ -651,7 +651,7 @@ footer {
             <div class="hero-buttons">
                 <a href="#contact" class="btn btn-primary"><span>Me contacter</span></a>
                 <a href="#modules" class="btn btn-outline"><span>Voir les modules</span></a>
-                <a href="CV_Yasmina_Aouladhaj_Digital_Development.pdf_20260609_194220_0000.pdf" download class="btn btn-outline"><span>📄 Télécharger mon CV</span></a>
+                <a href="CV_Yasmina_Aouladhaj_LinkedIn.pdf" download class="btn btn-outline"><span>📄 Télécharger mon CV</span></a>
             </div>
         </div>
         <div class="hero-card reveal">
@@ -673,7 +673,7 @@ footer {
     <div class="about-grid">
         <div class="about-photo reveal">
             <div class="about-photo-wrapper">
-                <img src="/images/me4.jpeg" alt="Yasmina Aouladhaj">
+                <img src="/images/me5.jpeg" alt="Yasmina Aouladhaj">
             </div>
         </div>
         <div class="about-text reveal">
@@ -1143,6 +1143,18 @@ footer {
                     <div class="seance-card">
                         <h4>Séance 1</h4>
                         <a href="Rapport_Atelier1_React_FruityApp.pdf" target="_blank">Voir le rapport</a>
+                    </div>
+                </div>
+            </div>
+            <div class="atelier-block">
+                <div class="atelier-head">
+                    <span class="atelier-pill">Atelier 2</span>
+                    <span class="atelier-titre">Utilisation des props en React</span>
+                </div>
+                <div class="seances-row">
+                    <div class="seance-card">
+                        <h4>Séance 2</h4>
+                        <a href="Rapport_Atelier2_React_CarteProfils.pdf" target="_blank">Voir le rapport</a>
                     </div>
                 </div>
             </div>
