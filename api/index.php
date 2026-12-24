@@ -631,8 +631,8 @@ footer {
         <nav class="nav-links">
             <a href="#home"><span>Accueil</span></a>
             <a href="#about"><span>À propos</span></a>
-            <a href="#modules"><span>Modules</span></a>
-            <a href="#projects"><span>Projets</span></a>
+            <a href="/modules.php"><span>Modules</span></a>
+            <a href="/projets.php"><span>Projets</span></a>
             <a href="#contact"><span>Contact</span></a>
         </nav>
     </div>
@@ -650,7 +650,7 @@ footer {
             <p>Future développeuse full stack, je construis des applications web complètes — de la base de données à l’interface — avec rigueur et curiosité.</p>
             <div class="hero-buttons">
                 <a href="#contact" class="btn btn-primary"><span>Me contacter</span></a>
-                <a href="#modules" class="btn btn-outline"><span>Voir les modules</span></a>
+                <a href="/modules.php" class="btn btn-outline"><span>Voir les modules</span></a>
                 <a href="CV_Yasmina_Aouladhaj_LinkedIn.pdf" download class="btn btn-outline"><span>📄 Télécharger mon CV</span></a>
             </div>
         </div>
