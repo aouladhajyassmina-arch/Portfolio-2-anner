@@ -305,7 +305,7 @@ section { padding: 100px 0; }
     transition: border-color 0.3s ease;
 }
 .module-block:hover { border-color: var(--border-hover); }
-.module-block-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; margin-bottom: 6px; }
+.module-block-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 6px; }
 .module-block-head .module-index {
     font-size: 0.8rem; color: var(--crimson-light); font-weight: 700; letter-spacing: 0.5px;
     background: rgba(255, 255, 255, 0.65); border: 1px solid var(--border-color);
@@ -316,6 +316,14 @@ section { padding: 100px 0; }
     font-size: 0.75rem; color: var(--text-muted); border: 1px solid var(--border-color);
     padding: 3px 10px; border-radius: 20px; white-space: nowrap; margin-left: auto;
 }
+.module-toggle { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-left: 8px; border: 0; border-radius: 50%; background: transparent; color: var(--text-muted); cursor: pointer; transition: background .25s ease, color .25s ease; }
+.module-toggle:hover, .module-toggle[aria-expanded="true"] { background: rgba(255,255,255,.72); color: var(--crimson); }
+.module-toggle svg { width: 19px; height: 19px; transition: transform .35s cubic-bezier(.2,.75,.25,1); }
+.module-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.module-details { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s cubic-bezier(.2,.75,.25,1), opacity .3s ease; }
+.module-details-inner { min-height: 0; overflow: hidden; }
+.module-block.is-open .module-details { grid-template-rows: 1fr; opacity: 1; }
+.module-block.is-open .module-details-inner { padding-top: 16px; }
 .module-block .module-sub { font-size: 0.85rem; color: var(--crimson-light); margin-bottom: 10px; }
 .module-block p.module-desc { color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; margin-bottom: 22px; max-width: 720px; }
 
@@ -622,9 +630,11 @@ body.modules-page { padding-top: 124px; }
                 <span class="module-index">Module 1</span>
                 <h3>Préparer un projet web</h3>
                 <span class="module-duration">45h</span>
+                <button class="module-toggle" type="button" aria-expanded="false" aria-label="Afficher le contenu du module 1"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <div class="module-sub">Conception = Plan</div>
             <p class="module-desc">Poser les bases d’un projet web avant d’écrire la moindre ligne de code : analyser le besoin, cadrer le périmètre et choisir la bonne stack.</p>
+            <div class="module-details"><div class="module-details-inner">
 
             <div class="atelier-block">
                 <div class="atelier-head">
@@ -659,6 +669,7 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            </div></div>
         </div>
 
         <!-- ================= MODULE 2 ================= -->
@@ -667,9 +678,11 @@ body.modules-page { padding-top: 124px; }
                 <span class="module-index">Module 2</span>
                 <h3>Gestion de projet</h3>
                 <span class="module-duration">12h</span>
+                <button class="module-toggle" type="button" aria-expanded="false" aria-label="Afficher le contenu du module 2"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <div class="module-sub">Méthodologie Agile</div>
             <p class="module-desc">Organiser le travail d’équipe avec les méthodes Agile : découper le projet en tâches claires et suivre son avancement sprint après sprint.</p>
+            <div class="module-details"><div class="module-details-inner">
 
             <div class="atelier-block">
                 <div class="atelier-head">
@@ -788,6 +801,7 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            </div></div>
         </div>
 
         <!-- ================= MODULE 3 ================= -->
@@ -796,8 +810,10 @@ body.modules-page { padding-top: 124px; }
                 <span class="module-index">Module 3</span>
                 <h3>Gestion des données</h3>
                 <span class="module-duration">18h</span>
+                <button class="module-toggle" type="button" aria-expanded="false" aria-label="Afficher le contenu du module 3"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <p class="module-desc">Découvrir la gestion des données avec SQL et NoSQL, et pratiquer les principaux concepts sur des bases de données relationnelles et documentaires.</p>
+            <div class="module-details"><div class="module-details-inner">
 
             <div class="module-sub">Partie 1 — SQL</div>
 
@@ -986,6 +1002,7 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            </div></div>
         </div>
 
         <!-- ================= MODULE 4 ================= -->
@@ -994,8 +1011,10 @@ body.modules-page { padding-top: 124px; }
                 <span class="module-index">Module 4</span>
                 <h3>Développement front-end avec React</h3>
                 <span class="module-duration">24h</span>
+                <button class="module-toggle" type="button" aria-expanded="false" aria-label="Afficher le contenu du module 4"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <p class="module-desc">Développer des interfaces front-end interactives avec React et les connecter à des API REST.</p>
+            <div class="module-details"><div class="module-details-inner">
 
             <div class="module-sub">Partie 1 — Rappel JavaScript</div>
             <p class="module-desc">Revoir les fondamentaux de JavaScript nécessaires pour développer des interfaces front-end interactives.</p>
@@ -1063,6 +1082,7 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            </div></div>
         </div>
         <!-- ================= MODULE 5 ================= -->
         <div class="module-block reveal">
@@ -1070,9 +1090,11 @@ body.modules-page { padding-top: 124px; }
                 <span class="module-index">Module 5</span>
                 <h3>Développement Back-End</h3>
                 <span class="module-duration">24h</span>
+                <button class="module-toggle" type="button" aria-expanded="false" aria-label="Afficher le contenu du module 5"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <div class="module-sub">Laravel</div>
             <p class="module-desc">Développer la logique serveur, la base de données et les API d’une application avec Laravel, du modèle jusqu’à la route.</p>
+            <div class="module-details"><div class="module-details-inner">
 
             <div class="atelier-block">
                 <div class="atelier-head">
@@ -1122,6 +1144,7 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            </div></div>
         </div>
 
         <!-- ================= MODULE 6 ================= -->
@@ -1130,9 +1153,11 @@ body.modules-page { padding-top: 124px; }
                 <span class="module-index">Module 6</span>
                 <h3>Application Cloud</h3>
                 <span class="module-duration">15h</span>
+                <button class="module-toggle" type="button" aria-expanded="false" aria-label="Afficher le contenu du module 6"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <div class="module-sub">Déploiement &amp; Cloud</div>
             <p class="module-desc">Déployer une application dans le cloud : conteneurisation, hébergement et automatisation de la mise en production.</p>
+            <div class="module-details"><div class="module-details-inner">
 
             <div class="atelier-block">
                 <div class="atelier-head">
@@ -1182,6 +1207,7 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            </div></div>
         </div>
 
         <!-- ================= MODULE 7 ================= -->
@@ -1190,9 +1216,11 @@ body.modules-page { padding-top: 124px; }
                 <span class="module-index">Module 7</span>
                 <h3>Projet de fin de formation</h3>
                 <span class="module-duration">—</span>
+                <button class="module-toggle" type="button" aria-expanded="false" aria-label="Afficher le contenu du module 7"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <div class="module-sub">Mise en pratique</div>
             <p class="module-desc">Mobiliser l’ensemble des compétences acquises pour concevoir, développer et présenter une application complète, du cahier des charges à la soutenance.</p>
+            <div class="module-details"><div class="module-details-inner">
 
             <div class="atelier-block">
                 <div class="atelier-head">
@@ -1242,6 +1270,7 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            </div></div>
         </div>
 
     </div>
@@ -1253,6 +1282,14 @@ body.modules-page { padding-top: 124px; }
 document.documentElement.classList.add('motion-ready');
 const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); revealObserver.unobserve(entry.target); } }), { threshold: 0.08 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+document.querySelectorAll('.module-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+        const module = button.closest('.module-block');
+        const isOpen = module.classList.toggle('is-open');
+        button.setAttribute('aria-expanded', String(isOpen));
+        button.setAttribute('aria-label', `${isOpen ? 'Masquer' : 'Afficher'} le contenu du ${button.getAttribute('aria-label').match(/module \d+/i)?.[0] || 'module'}`);
+    });
+});
 </script>
 </main>
 </body>
