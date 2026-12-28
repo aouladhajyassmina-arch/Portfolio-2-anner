@@ -1094,6 +1094,18 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            <div class="atelier-block">
+                <div class="atelier-head">
+                    <span class="atelier-pill">Atelier 4</span>
+                    <span class="atelier-titre">Atelier React</span>
+                </div>
+                <div class="seances-row">
+                    <div class="seance-card">
+                        <h4>Séance 4</h4>
+                        <a href="https://atelier4-e68348.gitlab.io/" target="_blank" rel="noopener noreferrer">Voir GitLab</a>
+                    </div>
+                </div>
+            </div>
             </div></div>
         </div>
         <!-- ================= MODULE 5 ================= -->
