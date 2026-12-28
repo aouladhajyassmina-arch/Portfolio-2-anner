@@ -599,7 +599,7 @@ body.modules-page { padding-top: 124px; }
 .page-meta { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .page-meta span { padding: 9px 14px; border: 1px solid var(--border-color); border-radius: 999px; background: rgba(255,255,255,.55); font-size: .82rem; }
 .modules-page .section-title { display: none; }
-.modules-page .modules-list { gap: 24px; }
+.modules-page .modules-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .modules-page .module-block { position: relative; border-radius: 25px; border: 1px solid var(--border-color); background: rgba(255,255,255,.58); box-shadow: 0 14px 40px rgba(43,42,85,.07); transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
 .modules-page .module-block:hover { transform: translateY(-5px); box-shadow: 0 24px 54px rgba(43,42,85,.13); border-color: var(--crimson); }
 .modules-page .module-block-head .module-index { display: inline-flex; align-items: center; justify-content: center; min-width: 82px; padding: 8px 12px; border-radius: 999px; background: var(--crimson); color: var(--ink); }
@@ -610,7 +610,7 @@ body.modules-page { padding-top: 124px; }
 .motion-ready .reveal.active { animation: riseIn .65s cubic-bezier(.2,.75,.25,1) both; }
 @keyframes riseIn { to { opacity: 1; transform: translateY(0); } }
 @keyframes orbitGlow { to { transform: translate(-36px, 36px) scale(1.12); } }
-@media(max-width:700px) { body.modules-page { padding-top: 100px; } .page-hero { margin: 12px 16px 36px; padding: 38px 24px; border-radius: 24px; } .modules-page .module-block { padding: 20px; } }
+@media(max-width:700px) { body.modules-page { padding-top: 100px; } .page-hero { margin: 12px 16px 36px; padding: 38px 24px; border-radius: 24px; } .modules-page .modules-list { grid-template-columns: 1fr; } .modules-page .module-block { padding: 20px; } }
 @media(prefers-reduced-motion:reduce) { .motion-ready .reveal.active { animation: none; opacity: 1; transform: none; } .page-hero::before { animation: none; } }
 </style>
 </head>
@@ -1090,7 +1090,7 @@ body.modules-page { padding-top: 124px; }
                 <div class="seances-row">
                     <div class="seance-card">
                         <h4>Séance 3</h4>
-                        <a href="https://atelier3-49be23.gitlab.io/" target="_blank" rel="noopener noreferrer">Voir le rapport</a>
+                        <a href="https://atelier3-49be23.gitlab.io/" target="_blank" rel="noopener noreferrer">Voir le site</a>
                     </div>
                 </div>
             </div>
