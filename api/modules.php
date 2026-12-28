@@ -1082,6 +1082,18 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            <div class="atelier-block">
+                <div class="atelier-head">
+                    <span class="atelier-pill">Atelier 3</span>
+                    <span class="atelier-titre">Les hooks en React : useState</span>
+                </div>
+                <div class="seances-row">
+                    <div class="seance-card">
+                        <h4>Séance 3</h4>
+                        <a href="https://atelier3-49be23.gitlab.io/" target="_blank" rel="noopener noreferrer">Voir le rapport</a>
+                    </div>
+                </div>
+            </div>
             </div></div>
         </div>
         <!-- ================= MODULE 5 ================= -->
