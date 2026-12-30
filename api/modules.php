@@ -1106,6 +1106,18 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            <div class="atelier-block">
+                <div class="atelier-head">
+                    <span class="atelier-pill">Atelier 5</span>
+                    <span class="atelier-titre">Utilisation du hook useEffect et appels API avec Axios</span>
+                </div>
+                <div class="seances-row">
+                    <div class="seance-card">
+                        <h4>Séance 5</h4>
+                        <a href="https://worldquest-rho.vercel.app/" target="_blank" rel="noopener noreferrer">Voir le site</a>
+                    </div>
+                </div>
+            </div>
             </div></div>
         </div>
         <!-- ================= MODULE 5 ================= -->
