@@ -1035,7 +1035,13 @@ body.modules-page { padding-top: 124px; }
             <p class="module-desc">Développer des interfaces front-end interactives avec React et les connecter à des API REST.</p>
             <div class="module-details"><div class="module-details-inner">
 
-            <div class="module-sub">Partie 1 — Rappel JavaScript</div>
+            <section class="react-part">
+            <button class="react-part-head" type="button" aria-expanded="false" aria-label="Afficher les ateliers JavaScript">
+                <span class="module-sub">Partie 1 — Rappel JavaScript</span>
+                <span class="react-part-hint">3 ateliers</span>
+                <span class="react-part-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="react-part-panel"><div class="react-part-panel-inner">
             <p class="module-desc">Revoir les fondamentaux de JavaScript nécessaires pour développer des interfaces front-end interactives.</p>
 
             <div class="atelier-block">
@@ -1074,6 +1080,8 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            </div></div>
+            </section>
 
             <section class="react-part">
             <button class="react-part-head" type="button" aria-expanded="false" aria-label="Afficher les ateliers React">
@@ -1348,9 +1356,25 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 document.querySelectorAll('.module-toggle').forEach(button => {
     button.addEventListener('click', () => {
         const module = button.closest('.module-block');
-        const isOpen = module.classList.toggle('is-open');
-        button.setAttribute('aria-expanded', String(isOpen));
-        button.setAttribute('aria-label', `${isOpen ? 'Masquer' : 'Afficher'} le contenu du ${button.getAttribute('aria-label').match(/module \d+/i)?.[0] || 'module'}`);
+        const detailWindow = window.open('', '_blank');
+        if (!detailWindow) return;
+
+        const moduleCopy = module.cloneNode(true);
+        const title = moduleCopy.querySelector('h3')?.textContent.trim() || 'Détail du module';
+        moduleCopy.classList.remove('reveal', 'active');
+        moduleCopy.classList.add('is-open');
+        moduleCopy.querySelector('.module-toggle')?.remove();
+        moduleCopy.querySelectorAll('.react-part').forEach(part => part.classList.add('is-open'));
+        moduleCopy.querySelectorAll('a[href]').forEach(link => {
+            link.href = new URL(link.getAttribute('href'), window.location.href).href;
+        });
+
+        const styles = [...document.querySelectorAll('style')].map(style => style.outerHTML).join('');
+        const styleLinks = [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => `<link rel="stylesheet" href="${link.href}">`).join('');
+        detailWindow.document.open();
+        detailWindow.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — Modules</title>${styleLinks}${styles}<style>.module-detail-wrap{max-width:1000px;margin:0 auto;padding:140px 24px 64px}.module-detail-wrap .module-block{transform:none!important}.module-detail-back{position:fixed;z-index:10;top:22px;left:24px;padding:11px 16px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 8px 24px rgba(43,42,85,.12)}@media(max-width:700px){.module-detail-wrap{padding:100px 16px 40px}.module-detail-back{top:12px;left:16px}}</style></head><body class="modules-page"><a class="module-detail-back" href="/modules.php">← Retour aux modules</a><main class="module-detail-wrap"></main></body></html>`);
+        detailWindow.document.querySelector('main').append(moduleCopy);
+        detailWindow.document.close();
     });
 });
 document.querySelectorAll('.react-part-head').forEach(button => {
@@ -1358,7 +1382,8 @@ document.querySelectorAll('.react-part-head').forEach(button => {
         const part = button.closest('.react-part');
         const isOpen = part.classList.toggle('is-open');
         button.setAttribute('aria-expanded', String(isOpen));
-        button.setAttribute('aria-label', `${isOpen ? 'Masquer' : 'Afficher'} les ateliers React`);
+        const partName = button.querySelector('.module-sub')?.textContent.trim() || 'la partie';
+        button.setAttribute('aria-label', `${isOpen ? 'Masquer' : 'Afficher'} ${partName}`);
     });
 });
 </script>
