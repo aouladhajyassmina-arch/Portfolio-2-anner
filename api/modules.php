@@ -1151,6 +1151,18 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            <div class="atelier-block">
+                <div class="atelier-head">
+                    <span class="atelier-pill">Atelier 6</span>
+                    <span class="atelier-titre">Construire l'application PlanifyToDo</span>
+                </div>
+                <div class="seances-row">
+                    <div class="seance-card">
+                        <h4>Séance 6</h4>
+                        <a href="https://planifytodo-f749e8.gitlab.io/" target="_blank" rel="noopener noreferrer">Voir le site</a>
+                    </div>
+                </div>
+            </div>
             </div></div>
             </section>
             </div></div>
