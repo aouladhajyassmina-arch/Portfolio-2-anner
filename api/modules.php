@@ -324,8 +324,27 @@ section { padding: 100px 0; }
 .module-details-inner { min-height: 0; overflow: hidden; }
 .module-block.is-open .module-details { grid-template-rows: 1fr; opacity: 1; }
 .module-block.is-open .module-details-inner { padding-top: 16px; }
+.react-part { margin-top: 28px; border: 1px solid var(--border-color); border-radius: 18px; background: rgba(255,255,255,.48); overflow: hidden; }
+.react-part-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 18px; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.react-part-head .module-sub { margin: 0; font-size: .95rem; font-weight: 700; color: var(--ink); }
+.react-part-hint { margin-left: auto; color: var(--text-muted); font-size: .78rem; }
+.react-part-arrow { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; color: var(--crimson); background: rgba(255,255,255,.72); }
+.react-part-arrow svg { width: 17px; height: 17px; transition: transform .35s cubic-bezier(.2,.75,.25,1); }
+.react-part-head[aria-expanded="true"] .react-part-arrow svg { transform: rotate(180deg); }
+.react-part-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s cubic-bezier(.2,.75,.25,1), opacity .25s ease; }
+.react-part.is-open .react-part-panel { grid-template-rows: 1fr; opacity: 1; }
+.react-part-panel-inner { min-height: 0; overflow: hidden; padding: 0 18px; }
+.react-part.is-open .react-part-panel-inner { padding: 0 18px 18px; }
+.react-part-panel .module-desc { margin: 0 0 16px; }
+.react-part-panel .atelier-block { margin-bottom: 12px; padding: 14px; border: 1px solid rgba(43,42,85,.08); border-radius: 14px; background: rgba(255,255,255,.72); }
+.react-part-panel .atelier-block:last-child { margin-bottom: 0; }
+.react-part-panel .atelier-head { margin-bottom: 8px; }
+.react-part-panel .atelier-pill { padding: 6px 12px; font-size: .75rem; }
+.react-part-panel .seance-card { padding: 12px 14px; }
 .module-block .module-sub { font-size: 0.85rem; color: var(--crimson-light); margin-bottom: 10px; }
 .module-block p.module-desc { color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; margin-bottom: 22px; max-width: 720px; }
+.react-part .react-part-head .module-sub { margin: 0; font-size: .95rem; font-weight: 700; color: var(--ink); }
+.react-part .react-part-panel .module-desc { margin: 0 0 16px; }
 
 .atelier-block { margin-bottom: 22px; }
 .atelier-block:last-child { margin-bottom: 0; }
@@ -1056,7 +1075,13 @@ body.modules-page { padding-top: 124px; }
                 </div>
             </div>
 
-            <div class="module-sub">Partie 2 — React JS</div>
+            <section class="react-part">
+            <button class="react-part-head" type="button" aria-expanded="false" aria-label="Afficher les ateliers React">
+                <span class="module-sub">Partie 2 — React JS</span>
+                <span class="react-part-hint">5 ateliers</span>
+                <span class="react-part-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="react-part-panel"><div class="react-part-panel-inner">
             <p class="module-desc">Construire des interfaces réutilisables avec des composants, des props, un état et des hooks, puis les connecter à des API REST.</p>
             <div class="atelier-block">
                 <div class="atelier-head">
@@ -1118,6 +1143,8 @@ body.modules-page { padding-top: 124px; }
                     </div>
                 </div>
             </div>
+            </div></div>
+            </section>
             </div></div>
         </div>
         <!-- ================= MODULE 5 ================= -->
@@ -1324,6 +1351,14 @@ document.querySelectorAll('.module-toggle').forEach(button => {
         const isOpen = module.classList.toggle('is-open');
         button.setAttribute('aria-expanded', String(isOpen));
         button.setAttribute('aria-label', `${isOpen ? 'Masquer' : 'Afficher'} le contenu du ${button.getAttribute('aria-label').match(/module \d+/i)?.[0] || 'module'}`);
+    });
+});
+document.querySelectorAll('.react-part-head').forEach(button => {
+    button.addEventListener('click', () => {
+        const part = button.closest('.react-part');
+        const isOpen = part.classList.toggle('is-open');
+        button.setAttribute('aria-expanded', String(isOpen));
+        button.setAttribute('aria-label', `${isOpen ? 'Masquer' : 'Afficher'} les ateliers React`);
     });
 });
 </script>
